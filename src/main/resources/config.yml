@@ -1,0 +1,234 @@
+# ============================================================
+#  AmethysteSpawners - configuration
+# ============================================================
+#  Textes : codes couleur "&" (comme dans tes items ItemsAdder) OU MiniMessage.
+#  Ne pas mélanger les deux dans une même ligne.
+#  Les glyphes ItemsAdder (:nom:) sont remplacés automatiquement.
+#  Après modification : /spawners reload
+# ============================================================
+
+engine:
+  spawn-interval-ticks: 100   # 100 ticks = 5 secondes
+  spawn-per-cycle: 1          # mobs ajoutés par spawner à chaque cycle
+  spawn-radius: 4             # rayon de recherche d'un bloc libre autour du spawner
+  stack-radius: 10            # rayon dans lequel un mob rejoint une pile existante
+  active-chunk-radius: 2      # un spawner agit si un joueur est à moins de 2 chunks
+  max-stack-size: 500         # 0 = illimité
+  # Affichage du compteur au-dessus de la pile. Tu peux mettre un glyphe : "&e:mon_logo: x{count}"
+  stack-name: "&e&lx{count}"
+
+# ------------------------------------------------------------
+#  Raretés : l'en-tête reprend exactement la structure de tes outils
+#  (ligne de rareté + étoiles, puis décalage) et le tooltip associé.
+# ------------------------------------------------------------
+rarities:
+  commun:
+    header:
+      - "&f:commun: &f:etoiles_commun:"
+      - "&f:offset_113:"
+    tooltip-style: "amethyy:tooltip/rarity_commun"
+  rare:
+    header:
+      - "&f:rare: &f:etoiles_rare:"
+      - "&f:offset_109:"
+    tooltip-style: "amethyy:tooltip/rarity_rare"
+  epique:
+    header:
+      - "&f:epique: &f:etoiles_epique:"
+      - "&f:offset_110:"
+    tooltip-style: "amethyy:tooltip/rarity_epique"
+  mythique:
+    header:
+      - "&f:mythique: &f:etoiles_mythique:"
+      - "&f:offset_109:"
+    tooltip-style: "amethyy:tooltip/rarity_mythique"
+  legendaire:
+    header:
+      - "&f:legendaire: &f:etoiles_legendaire:"
+      - "&f:offset_114:"
+    tooltip-style: "amethyy:tooltip/rarity_legendaire"
+  # Rareté admin (orange) : le glyphe ":admin:" et le tooltip orange seront ajoutés
+  # au resource pack plus tard. Tant que ce n'est pas fait, ne l'utilise sur aucun spawner.
+  admin:
+    header:
+      - "&f:admin: &f:etoiles_admin:"
+      - "&f:offset_113:"
+    tooltip-style: "amethyy:tooltip/rarity_admin"
+
+# ------------------------------------------------------------
+#  Spawners
+#   entity            : type de mob (noms Bukkit : ZOMBIE, STRAY, SHEEP...)
+#   name              : nom de l'item (texte libre ou glyphes)
+#   rarity            : une des raretés ci-dessus
+#   weight            : poids pour les tirages aléatoires (0 = jamais tiré)
+#   base-material     : SPAWNER (se pose directement) ou PAPER/autre
+#                       (clic droit sur un bloc pour poser le spawner)
+#   item-model        : ex. "amethyy:spawner_zombie" (vide = aucun)
+#   custom-model-data : 0 = aucun
+# ------------------------------------------------------------
+spawners:
+  zombie:
+    entity: ZOMBIE
+    name: "&fSpawner de Zombie"
+    rarity: commun
+    weight: 100
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de zombies."
+  skeleton:
+    entity: SKELETON
+    name: "&fSpawner de Skeleton"
+    rarity: commun
+    weight: 100
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de squelettes."
+  sheep:
+    entity: SHEEP
+    name: "&fSpawner de Mouton"
+    rarity: commun
+    weight: 80
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de moutons."
+  cow:
+    entity: COW
+    name: "&fSpawner de Vache"
+    rarity: commun
+    weight: 80
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de vaches."
+  spider:
+    entity: SPIDER
+    name: "&fSpawner d'Araignée"
+    rarity: rare
+    weight: 60
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner d'araignées."
+  stray:
+    entity: STRAY
+    name: "&fSpawner de Stray"
+    rarity: rare
+    weight: 50
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de strays,"
+      - "&7&oglacial et silencieux."
+  creeper:
+    entity: CREEPER
+    name: "&fSpawner de Creeper"
+    rarity: epique
+    weight: 30
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de creepers."
+  blaze:
+    entity: BLAZE
+    name: "&fSpawner de Blaze"
+    rarity: mythique
+    weight: 10
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de blazes."
+  wither_skeleton:
+    entity: WITHER_SKELETON
+    name: "&fSpawner de Wither Skeleton"
+    rarity: legendaire
+    weight: 3
+    base-material: SPAWNER
+    item-model: ""
+    custom-model-data: 0
+    lore:
+      - "&7&oUn spawner de wither skeletons."
+
+# ------------------------------------------------------------
+#  Spawners aléatoires (clic droit : donne un spawner du pool)
+#   pool : "all" (tous les spawners) ou l'id d'une rareté
+#   empty-message : affiché si aucun spawner n'est tirable dans le pool
+#  Le tirage tient compte du "weight" de chaque spawner.
+# ------------------------------------------------------------
+random-spawners:
+  random_global:
+    pool: all
+    name: "&fSpawner aléatoire"
+    rarity: epique
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2000
+    empty-message: "&cAucun spawner disponible pour le moment."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner au hasard."
+  random_commun:
+    pool: commun
+    name: "&fSpawner aléatoire commun"
+    rarity: commun
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2001
+    empty-message: "&cAucun spawner commun n'est défini."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner commun."
+  random_rare:
+    pool: rare
+    name: "&fSpawner aléatoire rare"
+    rarity: rare
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2002
+    empty-message: "&cAucun spawner rare n'est défini."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner rare."
+  random_epique:
+    pool: epique
+    name: "&fSpawner aléatoire épique"
+    rarity: epique
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2003
+    empty-message: "&cAucun spawner épique n'est défini."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner épique."
+  random_mythique:
+    pool: mythique
+    name: "&fSpawner aléatoire mythique"
+    rarity: mythique
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2004
+    empty-message: "&cAucun spawner mythique n'est défini."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner mythique."
+  random_legendaire:
+    pool: legendaire
+    name: "&fSpawner aléatoire légendaire"
+    rarity: legendaire
+    base-material: PAPER
+    item-model: ""
+    custom-model-data: 2005
+    empty-message: "&cAucun spawner légendaire n'est défini."
+    lore:
+      - "&7&oClic droit pour recevoir"
+      - "&7&oun spawner légendaire."

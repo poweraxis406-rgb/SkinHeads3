@@ -1,0 +1,18 @@
+name: AmethysteSpawners
+version: ${project.version}
+main: fr.amethyste.spawners.AmethysteSpawners
+api-version: "1.21"
+author: Amethyste
+description: Spawners custom avec piles de mobs, raretés et spawners aléatoires
+softdepend: [ItemsAdder]
+
+commands:
+  spawners:
+    description: Administration des spawners custom
+    usage: /<command> <give|list|reload>
+    aliases: [amespawners]
+
+permissions:
+  amethystespawners.admin:
+    description: Donne accès à /spawners
+    default: op
